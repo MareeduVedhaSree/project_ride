@@ -1,0 +1,474 @@
+/* 
+.container {
+  display: flex;
+  width: 850px;
+  height: 450px;
+  margin: auto;
+  margin-top: 40px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.welcome-section {
+  flex: 1;
+  padding: 40px;
+  background: linear-gradient(135deg, #ff4b2b, #ff416c);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.welcome-section h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.welcome-section p {
+  font-size: 15px;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+.sign-in-button {
+  padding: 12px 25px;
+  border: 2px solid white;
+  border-radius: 30px;
+  background: transparent;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.sign-in-button:hover {
+  background: white;
+  color: #ff416c;
+  transform: scale(1.07);
+}
+
+.signup-section {
+  flex: 1.2;
+  padding: 50px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.signup-section h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.input-field {
+  width: 90%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.input-field:focus {
+  border-color: #ff5733;
+  box-shadow: 0 0 3px #ff5733;
+  outline: none;
+}
+
+.sign-up-button {
+  width: 90%;
+  padding: 12px;
+  background: linear-gradient(135deg, #ff5733, #ff784f);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.sign-up-button:hover {
+  background: linear-gradient(135deg, #e94e29, #ff6a3a);
+  transform: scale(1.07);
+}
+
+/* .head_image img {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+} */ */
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.signup-wrapper {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ========== BACKGROUND IMAGE ========== */
+.signup-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    rgba(26, 26, 46, 0.85) 0%,
+    rgba(22, 30, 62, 0.8) 100%);
+}
+
+/* ========== SIGNUP CARD ========== */
+.signup-card {
+  display: flex;
+  width: 1000px;
+  height: 650px;
+  position: relative;
+  z-index: 1;
+  border-radius: 25px;
+  background: #ffffff;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+/* ========== LEFT SIDE - SIGN UP FORM ========== */
+.signup-form-section {
+  flex: 1;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.signup-content {
+  width: 100%;
+  max-width: 350px;
+}
+
+.signup-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 10px;
+}
+
+.signup-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+}
+
+.input-field:focus {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+  outline: none;
+  background: white;
+}
+
+.signup-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  color: #1a1a2e;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  margin-top: 10px;
+  margin-bottom: 25px;
+}
+
+.signup-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+}
+
+.login-prompt {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.login-prompt p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.login-redirect {
+  background: transparent;
+  border: 2px solid #ff6b6b;
+  padding: 10px 30px;
+  border-radius: 30px;
+  color: #ff6b6b;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-redirect:hover {
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  color: #1a1a2e;
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+/* ========== RIGHT SIDE - BRAND SECTION ========== */
+.brand-section-right {
+  flex: 1;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: white;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-section-right::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -30%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 107, 107, 0.15), transparent);
+  animation: rotate 25s linear infinite;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.brand-content-right {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand-header {
+  margin-top: 20px;
+}
+
+.brand-name-right {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-tagline-right {
+  font-size: 16px;
+  opacity: 0.8;
+  margin-bottom: 30px;
+}
+
+/* Brand Image Styling */
+.brand-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.brand-image {
+  width: 280px;
+  height: 280px;
+  object-fit: contain;
+  border-radius: 20px;
+  transition: transform 0.3s ease;
+}
+
+.brand-image:hover {
+  transform: scale(1.05);
+}
+
+/* Trust Badge */
+.trust-badge-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: auto;
+  margin-bottom: 20px;
+}
+
+.trust-icon-right {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #1a1a2e;
+}
+
+.trust-text-right {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.trust-text-right strong {
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.trust-text-right span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .signup-card {
+    width: 90%;
+    height: auto;
+    flex-direction: column;
+  }
+  
+  .brand-section-right {
+    padding: 40px;
+    min-height: 400px;
+  }
+  
+  .brand-tagline-right {
+    margin-bottom: 20px;
+  }
+  
+  .signup-form-section {
+    padding: 40px;
+  }
+  
+  .brand-name-right {
+    font-size: 32px;
+  }
+  
+  .brand-image {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .trust-badge-right {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-section-right, .signup-form-section {
+    padding: 30px 20px;
+  }
+  
+  .signup-title {
+    font-size: 28px;
+  }
+  
+  .brand-name-right {
+    font-size: 28px;
+  }
+  
+  .brand-image {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .trust-badge-right {
+    padding: 12px;
+  }
+  
+  .trust-icon-right {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+  }
+  
+  .trust-text-right strong {
+    font-size: 12px;
+  }
+  
+  .trust-text-right span {
+    font-size: 10px;
+  }
+}

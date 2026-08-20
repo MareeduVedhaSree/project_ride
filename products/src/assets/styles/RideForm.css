@@ -1,0 +1,567 @@
+/* 
+.ride-form-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.ride-form-container h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+.ride-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #444;
+  font-size: 1rem;
+}
+
+.form-group input {
+  padding: 0.8rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  border-color: #f8c537;
+  box-shadow: 0 0 0 2px rgba(248, 197, 55, 0.2);
+  outline: none;
+}
+
+.submit-btn {
+  background-color: #f8c537;
+  color: #1a1a1a;
+  border: none;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.submit-btn:hover {
+  background-color: #ffd700;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .ride-form-container {
+    padding: 1.5rem;
+    margin: 1.5rem;
+  }
+  
+  .ride-form-container h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ride-form-container {
+    padding: 1rem;
+    margin: 1rem;
+  }
+  
+  .form-group input {
+    padding: 0.7rem;
+  }
+  
+  .submit-btn {
+    padding: 0.8rem;
+    font-size: 1rem;
+  }
+} */
+
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.rideform-page {
+  min-height: 100vh;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated Background */
+.rideform-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  overflow: hidden;
+}
+
+.rideform-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: floatRideform 20s infinite ease-in-out;
+}
+
+.orb1-rideform {
+  width: 500px;
+  height: 500px;
+  background: rgba(255, 107, 107, 0.3);
+  top: -150px;
+  right: -150px;
+  animation-delay: 0s;
+}
+
+.orb2-rideform {
+  width: 400px;
+  height: 400px;
+  background: rgba(254, 202, 87, 0.3);
+  bottom: -100px;
+  left: -100px;
+  animation-delay: 7s;
+}
+
+.orb3-rideform {
+  width: 300px;
+  height: 300px;
+  background: rgba(78, 205, 196, 0.3);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: 14s;
+}
+
+@keyframes floatRideform {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -50px) scale(1.1); }
+  66% { transform: translate(-50px, 50px) scale(0.9); }
+}
+
+/* Header */
+.rideform-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rideform-back-btn {
+  color: white;
+  text-decoration: none;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.rideform-back-btn:hover {
+  background: #ff6b6b;
+  transform: translateX(-5px);
+}
+
+.rideform-logo {
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rideform-header-time {
+  display: flex;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+}
+
+/* Main Content */
+.rideform-main {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.rideform-container {
+  max-width: 1100px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 30px;
+}
+
+/* Left Column - Form Card */
+.rideform-left {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 30px;
+  padding: 35px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rideform-title-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.rideform-badge {
+  display: inline-block;
+  background: rgba(255, 107, 107, 0.2);
+  padding: 5px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  color: #ff6b6b;
+  margin-bottom: 12px;
+}
+
+.rideform-title {
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+}
+
+.rideform-subtitle {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+/* Form */
+.rideform-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rideform-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rideform-form-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.label-icon {
+  font-size: 16px;
+}
+
+.rideform-form-group input {
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  color: white;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.rideform-form-group input:focus {
+  outline: none;
+  border-color: #ff6b6b;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.rideform-form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.rideform-row {
+  display: flex;
+  gap: 15px;
+}
+
+.rideform-form-group.half {
+  flex: 1;
+}
+
+/* Submit Button */
+.rideform-submit-btn {
+  margin-top: 10px;
+  padding: 14px;
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a2e;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.rideform-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+/* Info Items */
+.rideform-info {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.info-item span:first-child {
+  width: 18px;
+  height: 18px;
+  background: #4caf50;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: white;
+}
+
+/* Right Column */
+.rideform-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Stats Card */
+.rideform-stats-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rideform-stats-card h3 {
+  color: white;
+  font-size: 18px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #feca57;
+}
+
+.stat-label {
+  display: block;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 5px;
+}
+
+/* Tips Card */
+.rideform-tips-card {
+  background: rgba(255, 107, 107, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 25px;
+  border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+.rideform-tips-card h4 {
+  color: #ff6b6b;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.rideform-tips-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.rideform-tips-card li {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rideform-tips-card li:last-child {
+  border-bottom: none;
+}
+
+/* Weather Card */
+.rideform-weather-card {
+  background: rgba(78, 205, 196, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid rgba(78, 205, 196, 0.3);
+}
+
+.weather-icon {
+  font-size: 48px;
+}
+
+.weather-info {
+  flex: 1;
+}
+
+.weather-temp {
+  font-size: 28px;
+  font-weight: 700;
+  color: #4ecdc4;
+}
+
+.weather-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Footer */
+.rideform-footer {
+  position: relative;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 15px 40px;
+}
+
+.rideform-footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-copyright, .footer-links {
+  display: flex;
+  gap: 20px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.footer-links a:hover {
+  color: #ff6b6b;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .rideform-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .rideform-header {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .rideform-main {
+    padding: 30px 20px;
+  }
+  
+  .rideform-title {
+    font-size: 28px;
+  }
+  
+  .rideform-row {
+    flex-direction: column;
+  }
+  
+  .rideform-footer-content {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  
+  .footer-copyright, .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .rideform-left {
+    padding: 25px;
+  }
+  
+  .rideform-info {
+    flex-direction: column;
+  }
+}

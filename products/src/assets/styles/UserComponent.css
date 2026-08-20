@@ -1,0 +1,582 @@
+/* UserComponent.css
+.user-component-container {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.user-component-container h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.user-component-container input {
+  padding: 0.8rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.user-component-container input:focus {
+  border-color: #f8c537;
+  box-shadow: 0 0 0 2px rgba(248, 197, 55, 0.2);
+  outline: none;
+}
+
+.user-component-container button {
+  background-color: #f8c537;
+  color: #1a1a1a;
+  border: none;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.user-component-container button:hover {
+  background-color: #ffd700;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .user-component-container {
+    padding: 1.5rem;
+    margin: 1.5rem;
+  }
+  
+  .user-component-container h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-component-container {
+    padding: 1rem;
+    margin: 1rem;
+  }
+  
+  .user-component-container input {
+    padding: 0.7rem;
+  }
+  
+  .user-component-container button {
+    padding: 0.8rem;
+    font-size: 1rem;
+  }
+} */
+
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.usercomponent-page {
+  min-height: 100vh;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated Background */
+.usercomponent-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  overflow: hidden;
+}
+
+.usercomponent-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: floatUserComponent 20s infinite ease-in-out;
+}
+
+.orb1-usercomponent {
+  width: 500px;
+  height: 500px;
+  background: rgba(255, 107, 107, 0.3);
+  top: -150px;
+  right: -150px;
+  animation-delay: 0s;
+}
+
+.orb2-usercomponent {
+  width: 400px;
+  height: 400px;
+  background: rgba(254, 202, 87, 0.3);
+  bottom: -100px;
+  left: -100px;
+  animation-delay: 7s;
+}
+
+.orb3-usercomponent {
+  width: 300px;
+  height: 300px;
+  background: rgba(78, 205, 196, 0.3);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: 14s;
+}
+
+@keyframes floatUserComponent {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -50px) scale(1.1); }
+  66% { transform: translate(-50px, 50px) scale(0.9); }
+}
+
+/* Header */
+.usercomponent-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.usercomponent-back-btn {
+  color: white;
+  text-decoration: none;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.usercomponent-back-btn:hover {
+  background: #ff6b6b;
+  transform: translateX(-5px);
+}
+
+.usercomponent-logo {
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.usercomponent-header-time {
+  display: flex;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+}
+
+/* Main Content */
+.usercomponent-main {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.usercomponent-container {
+  max-width: 1100px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 30px;
+}
+
+/* Left Column - Form Card */
+.usercomponent-left {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 30px;
+  padding: 35px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.usercomponent-title-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.usercomponent-badge {
+  display: inline-block;
+  background: rgba(255, 107, 107, 0.2);
+  padding: 5px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  color: #ff6b6b;
+  margin-bottom: 12px;
+}
+
+.usercomponent-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.usercomponent-title .highlight {
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.usercomponent-subtitle {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+/* Form */
+.usercomponent-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.usercomponent-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.usercomponent-form-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.label-icon {
+  font-size: 16px;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.usercomponent-form-group input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  color: white;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.usercomponent-form-group input:focus {
+  outline: none;
+  border-color: #ff6b6b;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.usercomponent-form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Submit Button */
+.usercomponent-submit-btn {
+  margin-top: 10px;
+  padding: 14px;
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a2e;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.usercomponent-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+.usercomponent-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Info Items */
+.usercomponent-info {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.info-item span:first-child {
+  width: 18px;
+  height: 18px;
+  background: #4caf50;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: white;
+}
+
+/* Right Column */
+.usercomponent-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* How it Works Card */
+.usercomponent-how-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.usercomponent-how-card h3 {
+  color: white;
+  font-size: 18px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.step-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.step-number {
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.step-text strong {
+  display: block;
+  color: white;
+  font-size: 13px;
+}
+
+.step-text p {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Popular Routes Card */
+.usercomponent-popular-card {
+  background: rgba(255, 107, 107, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 20px;
+  border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+.usercomponent-popular-card h4 {
+  color: #ff6b6b;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.popular-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.popular-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+}
+
+.popular-item:hover {
+  background: rgba(255, 107, 107, 0.2);
+  transform: translateX(5px);
+}
+
+.popular-item span:last-child {
+  color: #feca57;
+  font-size: 10px;
+}
+
+/* Weather Card */
+.usercomponent-weather-card {
+  background: rgba(78, 205, 196, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid rgba(78, 205, 196, 0.3);
+}
+
+.weather-icon {
+  font-size: 48px;
+}
+
+.weather-info {
+  flex: 1;
+}
+
+.weather-temp {
+  font-size: 28px;
+  font-weight: 700;
+  color: #4ecdc4;
+}
+
+.weather-condition {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.weather-location {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Footer */
+.usercomponent-footer {
+  position: relative;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 15px 40px;
+}
+
+.usercomponent-footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-copyright, .footer-links {
+  display: flex;
+  gap: 20px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.footer-links a:hover {
+  color: #ff6b6b;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .usercomponent-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .usercomponent-header {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .usercomponent-main {
+    padding: 30px 20px;
+  }
+  
+  .usercomponent-title {
+    font-size: 28px;
+  }
+  
+  .usercomponent-info {
+    flex-direction: column;
+  }
+  
+  .usercomponent-footer-content {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  
+  .footer-copyright, .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .usercomponent-left {
+    padding: 25px;
+  }
+  
+  .step-item {
+    flex-wrap: wrap;
+  }
+}
